@@ -1,13 +1,13 @@
                        Demonator
                           
-                       Version 1.0.9
+                       Version 1.0.9.1
 
             DemonStar resource extraction tool by Popov Evgeniy Alekseyevich
 
 The program description.
 
 Demonstar is a cool scroll shooter. This game stores the resources in GLB pseudo-archives.
-Do you want to extract the files from these pseudo-archives? You can use my software for doing it.
+Do you want to extract the files from these pseudo-archives? You can use my software to do it.
 This program takes a target file name and an output path as the command-line arguments.
 Always add a directory separator (\ or /) at the end of the output path.
 
@@ -22,7 +22,7 @@ Exit codes.
 6: Can't jump to the target offset.
 7: Can't allocate memory.
 8: The invalid format.
-9: The command-line arguments is invalid!
+9: The command-line arguments are invalid!
 
 License.
 
@@ -54,7 +54,7 @@ Version history.
 0.8.3.1-0.8.3.2: The makefile has been updated.
 0.8.3.3: The documentation has been updated.
 0.8.4-0.8.9: The small changes.
-0.9: Visual C++ support has improved.
+0.9: Visual C++ support has been improved.
 0.9.0.1: The documentation has been updated.
 0.9.1: The small changes.
 0.9.1.1-0.9.1.2: The documentation has been updated.
@@ -63,9 +63,10 @@ Version history.
 0.9.3.1: The documentation has been updated.
 0.9.4: The small changes.
 0.9.4.1: The documentation has been updated.
-0.9.5: The extraction process has improved.
+0.9.5: The extraction process has been improved.
 0.9.6-0.9.9: The small changes.
-1.0: The file processing has improved.
+1.0: The file processing has been improved.
 1.0.1-1.0.5: The small changes.
-1.0.6-1.0.7: The file processing has improved.
+1.0.6-1.0.7: The file processing has been improved.
 1.0.8-1.0.9: The small changes.
+1.0.9.1: The documentation has been updated.
