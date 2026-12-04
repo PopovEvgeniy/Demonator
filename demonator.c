@@ -7,6 +7,7 @@ void show_error(const char *message);
 void check_name(const char *name,const char *message,const int code);
 FILE *open_input_file(const char *name);
 FILE *create_output_file(const char *name);
+void close_output_file(FILE *output);
 void read_data(void *data,const size_t length,const size_t blocks,FILE *input);
 void write_data(const void *data,const size_t length,const size_t blocks,FILE *output);
 void go_offset(FILE *target,const unsigned long int offset);
@@ -53,7 +54,7 @@ int main(int argc, char *argv[])
 void show_intro()
 {
  putchar('\n');
- puts("Demonator 1.0.9");
+ puts("Demonator 1.1");
  puts("DemonStar resource extraction tool by Popov Evgeniy Alekseyevich. 2019-2026 years");
  puts("This software is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms");
  putchar('\n');
@@ -84,10 +85,8 @@ void check_name(const char *name,const char *message,const int code)
 FILE *open_input_file(const char *name)
 {
  FILE *target=NULL;
- if (name!=NULL)
- {
-  target=fopen(name,"rb");
- }
+ check_name(name,"The input file name is empty",EMPTY_SOURCE_NAME_ERROR);
+ target=fopen(name,"rb");
  if (target==NULL)
  {
   show_error("Can't open the input file");
@@ -99,16 +98,24 @@ FILE *open_input_file(const char *name)
 FILE *create_output_file(const char *name)
 {
  FILE *target=NULL;
- if (name!=NULL)
- {
-  target=fopen(name,"wb");
- }
+ check_name(name,"The output file name is empty",EMPTY_TARGET_NAME_ERROR);
+ target=fopen(name,"wb");
  if (target==NULL)
  {
   show_error("Can't create the output file");
   exit(CREATE_FILE_ERROR);
  }
  return target;
+}
+
+void close_output_file(FILE *output)
+{
+ if (fclose(output)!=0)
+ {
+  show_error("Can't close the output file correctly");
+  exit(CLOSE_FILE_ERROR);
+ }
+
 }
 
 void read_data(void *data,const size_t length,const size_t blocks,FILE *input)
@@ -211,7 +218,7 @@ void write_output_file(FILE *input,const char *name,const size_t length)
  FILE *output=NULL;
  output=create_output_file(name);
  fast_data_dump(input,output,length);
- fclose(output);
+ close_output_file(output);
 }
 
 char *get_name(const char *path,const char *name)
