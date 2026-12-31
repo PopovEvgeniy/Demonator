@@ -1,6 +1,6 @@
                        Demonator
                           
-                       Version 1.1
+                       Version 1.1.1
 
             DemonStar resource extraction tool by Popov Evgeniy Alekseyevich
 
@@ -74,3 +74,4 @@ Version history.
 1.0.8-1.0.9: The small changes.
 1.0.9.1: The documentation has been updated.
 1.1: The file processing has been improved.
+1.1.1: The small changes.
